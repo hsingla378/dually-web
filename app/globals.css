@@ -1,26 +1,175 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Dually's palette comes from the app icon: an indigo-to-teal body with mint faders. The page is
+ * dark "ink"; mint is the one accent, used for levels, focus and the primary action. Type is the
+ * system font (SF Pro on Apple devices) with SF Mono for numbers and labels, so no webfonts load.
+ */
+@theme {
+  --color-ink: #0a0b0e;
+  --color-ink-2: #101216;
+  --color-panel: #1f2024;
+  --color-panel-2: #2a2b30;
+  --color-line: rgb(255 255 255 / 0.08);
+  --color-line-2: rgb(255 255 255 / 0.14);
+  --color-fg: #ededf0;
+  --color-muted: #a3a5ad;
+  --color-faint: #7c7f88;
+  --color-mint: #8cf2d9;
+  --color-mint-2: #5fd9bd;
+  --color-mint-ink: #062720;
+  --color-indigo: #2b296b;
+  --color-teal: #0d6b85;
+  --color-meter: #34c759;
+  --color-boost: #ff9f0a;
+  --color-mute: #ff6961;
+  --color-call: #30d158;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ink text-fg font-sans antialiased;
+    font-feature-settings: "ss01" 1;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: rgb(140 242 217 / 0.3);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Sections rise into view as they scroll in, where scroll-driven animations exist. No JavaScript. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+/*
+ * Sliders in the simulated panel, styled like macOS's: a thin track filled up to the thumb
+ * (--fill, set from the value) and a white round thumb. Native range inputs keep keyboard and
+ * screen reader support.
+ */
+.mac-slider {
+  --fill: 50%;
+  --track: rgb(255 255 255 / 0.16);
+  --lit: rgb(255 255 255 / 0.55);
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.mac-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--lit) var(--fill), var(--track) var(--fill));
+}
+.mac-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--lit) var(--fill), var(--track) var(--fill));
+}
+.mac-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -9px;
+  border-radius: 999px;
+  background: #f4f4f6;
+  border: 0.5px solid rgb(0 0 0 / 0.25);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+}
+.mac-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #f4f4f6;
+  border: 0.5px solid rgb(0 0 0 / 0.25);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.45);
+}
+.mac-slider:focus-visible {
+  outline: none;
+}
+.mac-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--color-mint);
+}
+.mac-slider:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--color-mint);
+}
+.mac-slider:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+/* Native selects dressed as macOS pop-up buttons, keeping the native menu. */
+.mac-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  padding-right: 1.1rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5l3 3 3-3' fill='none' stroke='%23ededf0' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.1rem center;
+  cursor: pointer;
+}
+.mac-select option {
+  background: #2a2b30;
+  color: #ededf0;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
 }
