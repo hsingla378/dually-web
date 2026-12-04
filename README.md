@@ -83,8 +83,9 @@ other branches get preview deployments.
 Project settings:
 
 - Framework preset: Next.js, default build command, Node.js default
-- Deployment Protection: **Vercel Authentication**, Standard Protection (covers previews and the
-  production `*.vercel.app` URL)
+- Deployment Protection: **Vercel Authentication** with **All Deployments**, so every URL needs a
+  Vercel sign-in, including the production domain. Standard Protection isn't enough here: it leaves
+  the production domain public. Both are included on Hobby at no cost.
 - Environment variables: none required; leave `SITE_INDEXING` unset while the site is a preview
 
 ### Going public (only once the launch is approved)
