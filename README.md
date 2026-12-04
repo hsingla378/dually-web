@@ -3,8 +3,8 @@
 The website for [Dually](https://github.com/hsingla378/dually), a macOS menu bar app for per-app
 volume, audio routing, EQ and anti-ducking.
 
-The site is a development preview, not a public launch. Deployments are behind Vercel
-Authentication, and search engines are told not to index them until `SITE_INDEXING=on`.
+The production site, https://getdually.vercel.app, is public. Preview deployments stay behind
+Vercel Authentication, and search engines are told not to index the site until `SITE_INDEXING=on`.
 
 ## Stack
 
@@ -83,16 +83,16 @@ other branches get preview deployments.
 Project settings:
 
 - Framework preset: Next.js, default build command, Node.js default
-- Deployment Protection: **Vercel Authentication** with **All Deployments**, so every URL needs a
-  Vercel sign-in, including the production domain. Standard Protection isn't enough here: it leaves
-  the production domain public. Both are included on Hobby at no cost.
-- Environment variables: none required; leave `SITE_INDEXING` unset while the site is a preview
+- Deployment Protection: **Vercel Authentication** with **Standard Protection**. The production
+  domain is public; preview and per-deployment URLs need a Vercel sign-in. To make the whole site
+  private again, switch to **All Deployments** (also included on Hobby): Standard Protection alone
+  never hides the production domain.
+- Environment variables: none required; leave `SITE_INDEXING` unset until search indexing is approved
 
-### Going public (only once the launch is approved)
+### Letting search engines in (only once that's approved)
 
-1. Settings → Deployment Protection → turn off Vercel Authentication.
-2. Add `SITE_INDEXING=on` for Production and redeploy.
-3. Optionally set the repository's website field to the production URL.
+Add `SITE_INDEXING=on` for Production and redeploy. `robots.txt` then allows crawling, the
+`noindex` tag goes away and the sitemap is linked.
 
 ## Licence
 
