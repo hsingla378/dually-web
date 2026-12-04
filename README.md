@@ -63,6 +63,8 @@ repositories, so private release artifacts are never linked or proxied.
 - Screenshots in `assets/screens/` come from Dually's `--render-ui` sample (generic apps and
   devices), never from a real session.
 - No testimonials, download counts, ratings, logos of other companies, prices or newsletter forms.
+- The one support link is Buy Me a Coffee (`supportUrl` in `lib/site.ts`): a plain link in the
+  Support section, the FAQ and the footer. No widget, script, popup or reminder.
 
 ## Layout
 

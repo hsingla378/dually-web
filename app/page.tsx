@@ -7,6 +7,7 @@ import { Install } from "@/components/Install";
 import { Nav } from "@/components/Nav";
 import { Privacy } from "@/components/Privacy";
 import { Story } from "@/components/Story";
+import { Support } from "@/components/Support";
 import { getRelease } from "@/lib/release";
 import { baseUrl, repoUrl, site } from "@/lib/site";
 
@@ -43,6 +44,7 @@ export default async function Home() {
         <Privacy release={release} />
         <Install release={release} />
         <Faq release={release} />
+        <Support />
         <Closing release={release} />
       </main>
       <Footer release={release} />

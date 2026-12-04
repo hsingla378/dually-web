@@ -1,6 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import type { ComponentProps, ReactNode } from "react";
-import { ArrowRight, ArrowUpRight, Download } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Coffee, Download } from "lucide-react";
 
 /** A page section with the numbered, console-like label column used throughout the page. */
 export function Section({
@@ -42,7 +42,7 @@ export function Section({
   );
 }
 
-type LinkProps = ComponentProps<"a"> & { variant?: "primary" | "secondary" | "quiet"; icon?: "download" | "arrow" | "external" | "github" };
+type LinkProps = ComponentProps<"a"> & { variant?: "primary" | "secondary" | "quiet"; icon?: "download" | "arrow" | "external" | "github" | "coffee" };
 
 /** A link styled as a button. Every call-to-action on the page is a real link. */
 export function ButtonLink({ variant = "primary", icon, children, className = "", ...props }: LinkProps) {
@@ -51,7 +51,7 @@ export function ButtonLink({ variant = "primary", icon, children, className = ""
     secondary: "bg-white/[0.08] text-fg ring-1 ring-inset ring-white/[0.12] hover:bg-white/[0.13]",
     quiet: "text-fg hover:text-mint",
   }[variant];
-  const Icon = { download: Download, arrow: ArrowRight, external: ArrowUpRight, github: GitHubMark }[icon ?? "arrow"];
+  const Icon = { download: Download, arrow: ArrowRight, external: ArrowUpRight, github: GitHubMark, coffee: Coffee }[icon ?? "arrow"];
   return (
     <a
       {...props}
@@ -59,7 +59,7 @@ export function ButtonLink({ variant = "primary", icon, children, className = ""
         variant === "quiet" ? "" : "px-5"
       } ${styles} ${className}`}
     >
-      {icon === "download" || icon === "github" ? <Icon size={17} aria-hidden="true" /> : null}
+      {icon === "download" || icon === "github" || icon === "coffee" ? <Icon size={17} aria-hidden="true" /> : null}
       {children}
       {icon === "arrow" || icon === "external" ? <Icon size={16} aria-hidden="true" /> : null}
     </a>

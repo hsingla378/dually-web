@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Plus } from "lucide-react";
 import type { ReleaseState } from "@/lib/release-parse";
 import { isPublic } from "@/lib/cta";
-import { repoLinks } from "@/lib/site";
+import { repoLinks, supportUrl } from "@/lib/site";
 import { Section } from "./ui";
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => (
@@ -65,9 +65,13 @@ export function faqs(release: ReleaseState): { q: string; a: ReactNode }[] {
     },
     {
       q: "Is Dually free?",
-      a: open
-        ? "There’s no payment, account or licence key in Dually, and its source code is on GitHub. How it will be offered in the long term hasn’t been decided."
-        : "There’s no payment, account or licence key in Dually. How it will be offered in the long term hasn’t been decided.",
+      a: (
+        <>
+          There’s no payment, account or licence key in Dually{open ? ", and its source code is on GitHub" : ""}. If you’d
+          like to support its development, you can <A href={supportUrl}>buy me a coffee</A>; it’s optional and doesn’t
+          unlock anything. How Dually will be offered in the long term hasn’t been decided.
+        </>
+      ),
     },
     {
       q: "How can I report bugs?",

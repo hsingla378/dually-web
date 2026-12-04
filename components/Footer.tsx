@@ -1,6 +1,6 @@
 import type { ReleaseState } from "@/lib/release-parse";
 import { ctas, isPublic } from "@/lib/cta";
-import { repoLinks, site } from "@/lib/site";
+import { repoLinks, site, supportUrl } from "@/lib/site";
 import { DuallyIcon } from "./DuallyIcon";
 import { ButtonLink } from "./ui";
 
@@ -42,8 +42,9 @@ export function Footer({ release }: { release: ReleaseState }) {
         { href: repoLinks.changelog, label: "Changelog" },
         { href: repoLinks.issues, label: "Report an issue" },
         { href: repoLinks.security, label: "Security policy" },
+        { href: supportUrl, label: "Support Dually" },
       ]
-    : [];
+    : [{ href: supportUrl, label: "Support Dually" }];
   const page = [
     { href: "#features", label: "Features" },
     { href: "#how-it-works", label: "How it works" },

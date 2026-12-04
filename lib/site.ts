@@ -26,6 +26,9 @@ export const repoLinks = {
   security: `${repoUrl}/security/policy`,
 };
 
+/** Dually's optional support page. A plain link: no Buy Me a Coffee widget, script or tracking. */
+export const supportUrl = "https://buymeacoffee.com/himanshusingla";
+
 /**
  * The deployed origin, used for canonical URLs, the sitemap and social images. On Vercel it is the
  * project's production domain (a *.vercel.app name until a custom domain exists); locally, localhost.
