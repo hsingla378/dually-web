@@ -39,7 +39,7 @@ export const baseUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   : "http://localhost:3000";
 
 /**
- * Search engines may index the site only when SITE_INDEXING=on. Leave it off until the public
- * launch is approved: the site is a development preview behind Vercel Authentication.
+ * Search engines may index the site only when SITE_INDEXING=on. It's set for Production on Vercel;
+ * local builds and previews leave it unset, so they stay out of search results.
  */
 export const indexable = process.env.SITE_INDEXING === "on";

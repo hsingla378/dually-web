@@ -3,8 +3,8 @@
 The website for [Dually](https://github.com/hsingla378/dually), a macOS menu bar app for per-app
 volume, audio routing, EQ and anti-ducking.
 
-The production site, https://getdually.vercel.app, is public. Preview deployments stay behind
-Vercel Authentication, and search engines are told not to index the site until `SITE_INDEXING=on`.
+The production site, https://getdually.vercel.app, is public and open to search engines. Preview
+deployments stay behind Vercel Authentication and are never indexed.
 
 ## Stack
 
@@ -87,12 +87,14 @@ Project settings:
   domain is public; preview and per-deployment URLs need a Vercel sign-in. To make the whole site
   private again, switch to **All Deployments** (also included on Hobby): Standard Protection alone
   never hides the production domain.
-- Environment variables: none required; leave `SITE_INDEXING` unset until search indexing is approved
+- Environment variables: `SITE_INDEXING=on` for **Production only**, so previews keep the
+  `noindex` tag and the crawl block
 
-### Letting search engines in (only once that's approved)
+### Search indexing
 
-Add `SITE_INDEXING=on` for Production and redeploy. `robots.txt` then allows crawling, the
-`noindex` tag goes away and the sitemap is linked.
+Production has been indexable since 5 Dec 2026. To hide the site from search engines again, remove
+`SITE_INDEXING` from Production and redeploy: `robots.txt` blocks crawling and every page gets
+`noindex` again. Pages that are already listed drop out the next time a crawler visits.
 
 ## Licence
 
