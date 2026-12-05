@@ -102,4 +102,4 @@ Production has been indexable since 5 Dec 2026. To hide the site from search eng
 
 ## Licence
 
-No licence has been chosen for this website's code yet.
+The website's code is released under the [MIT License](LICENSE).
