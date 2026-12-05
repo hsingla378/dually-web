@@ -89,8 +89,8 @@ export function faqs(release: ReleaseState): { q: string; a: ReactNode }[] {
       q: "Is the source code publicly available?",
       a: open ? (
         <>
-          Yes, on <A href={repoLinks.repo}>GitHub</A>, with the build scripts, tests and documentation. See the repository for
-          its licence terms.
+          Yes, on <A href={repoLinks.repo}>GitHub</A>, with the build scripts, tests and documentation, under the MIT
+          licence.
         </>
       ) : (
         "Not yet. This page will link to it if it’s published."
