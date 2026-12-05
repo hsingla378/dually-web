@@ -50,7 +50,10 @@ export function Privacy({ release }: { release: ReleaseState }) {
           </li>
         ))}
       </ul>
-      <p className="mt-6 text-sm text-muted lg:ml-[15rem]">This website sets no cookies and runs no analytics or trackers.</p>
+      <p className="mt-6 text-sm text-muted lg:ml-[15rem]">
+        This website sets no cookies. It counts page views with Vercel Web Analytics, which stores no personal data
+        and can’t follow you across days or other sites.
+      </p>
     </Section>
   );
 }

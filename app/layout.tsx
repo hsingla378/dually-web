@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { baseUrl, indexable, site } from "@/lib/site";
 import "./globals.css";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: { type: "website", url: "/", siteName: site.name, title, description: site.description, locale: "en" },
   twitter: { card: "summary_large_image", title, description: site.description },
-  // A development preview until the public launch is approved (see lib/site.ts).
+  // Indexable only when SITE_INDEXING=on, which is set for Production (see lib/site.ts).
   robots: indexable ? { index: true, follow: true } : { index: false, follow: false, nocache: true },
 };
 
@@ -32,6 +33,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
+        {/* Vercel Web Analytics: page views only, no cookies (see README). */}
+        <Analytics />
       </body>
     </html>
   );

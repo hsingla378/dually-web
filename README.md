@@ -10,7 +10,8 @@ deployments stay behind Vercel Authentication and are never indexed.
 
 - Next.js 16.5 (App Router, Cache Components), React 19.3, TypeScript
 - Tailwind CSS 4.3, lucide-react icons, system fonts (no webfonts)
-- No database, authentication, analytics, cookies or third-party scripts
+- Vercel Web Analytics (`@vercel/analytics`) for page views; no cookies
+- No database, authentication or third-party scripts
 
 Two client components carry the interactive demos (`Mixer`, `CallDemo`); everything else is
 rendered on the server. Both demos are simulations: they play no sound and don't touch the
@@ -65,6 +66,9 @@ repositories, so private release artifacts are never linked or proxied.
 - No testimonials, download counts, ratings, logos of other companies, prices or newsletter forms.
 - The one support link is Buy Me a Coffee (`supportUrl` in `lib/site.ts`): a plain link in the
   Support section, the FAQ and the footer. No widget, script, popup or reminder.
+- The only analytics is Vercel Web Analytics: page views, counted without cookies or personal data,
+  served from the site's own domain. If tracking ever changes, update the privacy line in
+  `components/Privacy.tsx` and the footer in the same change.
 
 ## Layout
 

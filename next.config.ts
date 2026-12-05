@@ -5,9 +5,11 @@ const isDev = process.env.NODE_ENV === "development";
 // A strict-enough policy for a static page with no third-party scripts. 'unsafe-inline' is needed
 // by Next's inline bootstrap scripts without nonces (nonces would force dynamic rendering).
 // vercel.live is allowed for the Vercel toolbar that team members see on protected deployments.
+// Vercel Web Analytics loads from this site's own /_vercel/insights in production ('self'); only its
+// development debug script comes from va.vercel-scripts.com.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://vercel.live`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval' https://va.vercel-scripts.com" : ""} https://vercel.live`,
   "style-src 'self' 'unsafe-inline' https://vercel.live",
   "img-src 'self' data: blob: https://vercel.live https://vercel.com",
   "font-src 'self' https://vercel.live https://assets.vercel.com",
