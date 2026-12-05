@@ -63,7 +63,7 @@ export function Footer({ release }: { release: ReleaseState }) {
           <p className="mt-3 text-sm text-muted">{site.tagline}</p>
           <p className="mt-6 max-w-sm text-[13px] leading-relaxed text-faint">
             Dually is an independent project. Other products also use the name Dually; this project isn’t affiliated with
-            them. Mac and macOS are trademarks of Apple Inc. This website sets no cookies and counts page views anonymously.
+            them. Mac and macOS are trademarks of Apple Inc. This website sets no cookies and measures visits and loading speed anonymously.
           </p>
         </div>
         <nav aria-label="On this page">

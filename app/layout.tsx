@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { baseUrl, indexable, site } from "@/lib/site";
 import "./globals.css";
 
@@ -33,8 +34,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         {children}
-        {/* Vercel Web Analytics: page views only, no cookies (see README). */}
+        {/* Vercel Web Analytics (page views) and Speed Insights (Web Vitals): no cookies (see README). */}
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
